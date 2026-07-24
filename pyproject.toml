@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "assistants-sunset-audit"
-version = "0.1.0"
-description = "Credential-free static inventory for deprecated OpenAI Assistants API usage"
+version = "0.2.0"
+description = "Credential-free Assistants API migration inventory and evaluation harness"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
@@ -14,6 +14,7 @@ dependencies = []
 
 [project.scripts]
 assistants-sunset-audit = "assistants_sunset_audit.cli:main"
+assistants-sunset-eval = "assistants_sunset_audit.eval_cli:main"
 
 [project.optional-dependencies]
 dev = ["build>=1.2.2", "mypy>=1.17", "pytest>=8.4", "pyright>=1.1.403", "ruff>=0.12"]
@@ -22,14 +23,25 @@ dev = ["build>=1.2.2", "mypy>=1.17", "pytest>=8.4", "pyright>=1.1.403", "ruff>=0
 packages = ["src/assistants_sunset_audit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/examples", "/README.md", "/SCANNER_RULES.md", "/SECURITY.md", "/LICENSE", "/pyproject.toml"]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/README.md",
+  "/SCANNER_RULES.md",
+  "/SECURITY.md",
+  "/PRIVACY_SECURITY.md",
+  "/SOURCES.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -38,11 +50,11 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "tests/test_scanner.py"]
+files = ["src", "tests"]
 exclude = ["tests/fixtures/"]
 
 [tool.pyright]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
-include = ["src", "tests/test_scanner.py"]
+include = ["src"]
 exclude = ["tests/fixtures"]

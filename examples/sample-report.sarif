@@ -1,0 +1,1134 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "69d4a72ed502c9e0daee0c67b1be4763abb92f01a0c278b7527102df49bba84b"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "filesDiscovered": 6,
+            "filesScanned": 6,
+            "filesSkipped": 0
+          }
+        }
+      ],
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/direct_http.js"
+                },
+                "region": {
+                  "startColumn": 28,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants REST endpoint. Replace direct calls before the deprecated endpoint shuts down."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d44676739e152c2d9fdbc6706a6aa85b9670e9c17ac553bf3d6cae608d4eaa6"
+          },
+          "properties": {
+            "replacement": "Use the supported /v1/responses endpoint and current tools APIs.",
+            "workstream": "legacy_transport"
+          },
+          "ruleId": "http-assistants-endpoint"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/direct_http.js"
+                },
+                "region": {
+                  "startColumn": 43,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6012e8833279921d6a35a0e9441945e2a029674e972f72dbcfc6917472c83ab6"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/direct_http.js"
+                },
+                "region": {
+                  "startColumn": 25,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads, Messages, or Runs REST endpoint. Map the complete thread/message/run lifecycle before replacing transport calls."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cbcf82e781f1259569156acb8bec1058239a823460b1eb63bd28f618f7e2c460"
+          },
+          "properties": {
+            "replacement": "Use Responses plus an explicit state strategy; use Conversations only after data-retention review.",
+            "workstream": "legacy_transport"
+          },
+          "ruleId": "http-threads-endpoint"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/direct_http.js"
+                },
+                "region": {
+                  "startColumn": 37,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "90477a44ba4fabee602a2df57e411e12ffa99ff26a0fdc6469aed58679ff13c3"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/direct_http.js"
+                },
+                "region": {
+                  "startColumn": 19,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants v2 beta header. Remove the beta header only after deprecated endpoint calls are gone."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "857254e30ad11016f9a121416a5ac04e3fb1bc46b1d89cd1fc6a59947c21721a"
+          },
+          "properties": {
+            "replacement": "Responses requests do not use the Assistants beta header.",
+            "workstream": "legacy_transport"
+          },
+          "ruleId": "assistants-beta-header"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/node_app.ts"
+                },
+                "region": {
+                  "startColumn": 19,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants v2 beta header. Remove the beta header only after deprecated endpoint calls are gone."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ce8bb3e6ba766caa1eb1311d2da37ba1eb86bd7e0caa82dc25107c1a1d44337a"
+          },
+          "properties": {
+            "replacement": "Responses requests do not use the Assistants beta header.",
+            "workstream": "legacy_transport"
+          },
+          "ruleId": "assistants-beta-header"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/node_app.ts"
+                },
+                "region": {
+                  "startColumn": 19,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads, Messages, or Runs REST endpoint. Map the complete thread/message/run lifecycle before replacing transport calls."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a5a2823d526e53522869d8c68975781ea2a26f216d9aa34ac4ebfa13714e1151"
+          },
+          "properties": {
+            "replacement": "Use Responses plus an explicit state strategy; use Conversations only after data-retention review.",
+            "workstream": "legacy_transport"
+          },
+          "ruleId": "http-threads-endpoint"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/node_app.ts"
+                },
+                "region": {
+                  "startColumn": 31,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e3a01dd6a6524234c7693bfb2aca23312c2d5a89fa6266c6628e21532db4f5f6"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 13,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants SDK client. Inventory assistant instructions, model, tools, metadata, and persisted IDs."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a352af4f23350589b5cb3619d653f523d0921a2938776dcac6c0bf7fba96544a"
+          },
+          "properties": {
+            "replacement": "Move reusable configuration to versioned prompts or application configuration and call Responses.",
+            "workstream": "assistant_definition"
+          },
+          "ruleId": "python-beta-assistants"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 46,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d56ba5a0029b9047ba5ac76788cc4fa6aa4212a7d05a50dad96e1cea24b2bed5"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 10,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads SDK client. Inventory thread, message, run, polling, cancellation, and replay behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a60edf907920d64d39996a72b5703d41e1182eaed54905f87d5e61ce84c2651c"
+          },
+          "properties": {
+            "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "python-beta-threads"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 7,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads SDK client. Inventory thread, message, run, polling, cancellation, and replay behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0663d2e39f8ad0009822f593d392108f371146772cba5e3939cdfa204ab705cb"
+          },
+          "properties": {
+            "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "python-beta-threads"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 39,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Thread or run identifier dependency. Review persistence, replay, idempotency, cancellation, and support tooling assumptions."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c48e6defa847db2536ec4213e9c3f8cc8173bf81021c1c100de39a55c7c0edaa"
+          },
+          "properties": {
+            "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "thread-run-id-field"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/python_app.py"
+                },
+                "region": {
+                  "startColumn": 60,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistant identifier dependency. Document where assistant IDs are stored, looked up, and used for authorization or routing."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6db68ba64f66914112147525a7d66569a24040f9536e5a104df02cc67e4adfad"
+          },
+          "properties": {
+            "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+            "workstream": "assistant_definition"
+          },
+          "ruleId": "assistant-id-field"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 49,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File uploaded for Assistants. Inventory upload, ownership, deletion, retention, and downstream vector-store use."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "64f77cc07d719d08bd67f6cbd07e98fe886145d464b28402f963dff0390cb61c"
+          },
+          "properties": {
+            "replacement": "Revalidate the supported file purpose and lifecycle for the target Responses/tools workflow.",
+            "workstream": "files"
+          },
+          "ruleId": "assistants-file-purpose"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 13,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants SDK client. Inventory assistant instructions, model, tools, metadata, and persisted IDs."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2afacc67ae66f9dbc28cbfeb9e6c42a0791d9454b38a4c8a1af6efee1e03a5cd"
+          },
+          "properties": {
+            "replacement": "Move reusable configuration to versioned prompts or application configuration and call Responses.",
+            "workstream": "assistant_definition"
+          },
+          "ruleId": "python-beta-assistants"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 6,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8bb88e5ea080864680b4bc344b2a957bfc32384bc3c97e1896b31b86f9b626ca"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Code Interpreter tool configuration. Capture files, generated artifacts, execution assumptions, and retention requirements."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2644fb78797171af39533f5ff9b980a7ef8f0860269677bbd516932f6a06a27d"
+          },
+          "properties": {
+            "replacement": "Recreate and test the Code Interpreter tool contract in Responses; verify data-control compatibility.",
+            "workstream": "tooling"
+          },
+          "ruleId": "code-interpreter-tool"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 52,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File Search tool configuration. Capture vector-store bindings, citations, ranking expectations, and metadata filtering."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a53169b1eefe843e81de6aba371175e59fdba1a32dba17dee88f5f42189e9a34"
+          },
+          "properties": {
+            "replacement": "Configure File Search for Responses and regression-test retrieval quality and citations.",
+            "workstream": "files"
+          },
+          "ruleId": "file-search-tool"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File Search tool configuration. Capture vector-store bindings, citations, ranking expectations, and metadata filtering."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "85fba74a0063cd9c95ec1fef8274154b6422978a1ac54a9b45ad01e5b55d3c8d"
+          },
+          "properties": {
+            "replacement": "Configure File Search for Responses and regression-test retrieval quality and citations.",
+            "workstream": "files"
+          },
+          "ruleId": "file-search-tool"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 38,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Vector store dependency. Inventory vector stores, attached files, chunking, metadata filters, and deletion behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a14fe195f5475c54bad082bf95d4e670340973e0724b818aff1b51563a6670db"
+          },
+          "properties": {
+            "replacement": "Map existing stores to current File Search configuration and verify data-control requirements.",
+            "workstream": "files"
+          },
+          "ruleId": "vector-store-dependency"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 59,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Vector store dependency. Inventory vector stores, attached files, chunking, metadata filters, and deletion behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "85d3b3d0c65c946ebe65f898b42bfc1ee9a8e05232f1d116d2e021e7058d201e"
+          },
+          "properties": {
+            "replacement": "Map existing stores to current File Search configuration and verify data-control requirements.",
+            "workstream": "files"
+          },
+          "ruleId": "vector-store-dependency"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 7,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads SDK client. Inventory thread, message, run, polling, cancellation, and replay behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd14e3e56db7cc8d489647b29a3c8a1b406db6a68db3872771a095f16a6a6b8d"
+          },
+          "properties": {
+            "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "python-beta-threads"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 29,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Run polling helper. Inventory timeouts, retries, cancellation, and terminal-state handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7f9263ba851817921718bb62e5f12d3f1bb48f83e8e66f17332e822862361fa2"
+          },
+          "properties": {
+            "replacement": "Replace run polling with the target Responses request/background/streaming control flow.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "run-polling-helper"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 5,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Thread or run identifier dependency. Review persistence, replay, idempotency, cancellation, and support tooling assumptions."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc3430d6673dd9aec99174355fd3304e979f1b61b6165b5654348a45a45b8fdc"
+          },
+          "properties": {
+            "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "thread-run-id-field"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 16,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5179796fc937c7e5400125524bcddd8a952c96d94e8d58e86ae5d975ec504732"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 5,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistant identifier dependency. Document where assistant IDs are stored, looked up, and used for authorization or routing."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "369dad48b3fb315658e3c2c249f24a9b97b056c8c6c352e7b6e23eb15dcca779"
+          },
+          "properties": {
+            "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+            "workstream": "assistant_definition"
+          },
+          "ruleId": "assistant-id-field"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 6,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Threads SDK client. Inventory thread, message, run, polling, cancellation, and replay behavior."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "74e8b994973baeecb4a3d416db01fbc55271c966eedb09916db09e892e32afa5"
+          },
+          "properties": {
+            "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "python-beta-threads"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 23,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistants run streaming lifecycle. Inventory every event, terminal state, tool-output handoff, and UI assumption."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "642560356c95a0d059e4f629a6bf7b2945fd2432dc05f59d7aff565dff85349b"
+          },
+          "properties": {
+            "replacement": "Map handlers to current Responses streaming events and add deterministic event-sequence tests.",
+            "workstream": "streaming"
+          },
+          "ruleId": "run-streaming-event"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 35,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Thread or run identifier dependency. Review persistence, replay, idempotency, cancellation, and support tooling assumptions."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3e4ef2b4763be1b033c8b328e9d75c2968212f2b81b3b580b259a3375aa5ba9f"
+          },
+          "properties": {
+            "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "thread-run-id-field"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 46,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Stored Assistants object identifier. Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fbabc80bd693a9fbf3a12054091e31c594f3e608ebfb1b2fc0df792e72c494b"
+          },
+          "properties": {
+            "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+            "workstream": "conversation_state"
+          },
+          "ruleId": "assistant-object-id"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy/tools_and_streaming.py"
+                },
+                "region": {
+                  "startColumn": 64,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Assistant identifier dependency. Document where assistant IDs are stored, looked up, and used for authorization or routing."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "32e6ecb0343e57bace7045320834c9100ed11e22659ddcfc25d92a05aabeb3c9"
+          },
+          "properties": {
+            "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+            "workstream": "assistant_definition"
+          },
+          "ruleId": "assistant-id-field"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://platform.openai.com/docs/assistants/deep-dive/run-lifecycle",
+          "name": "assistants-sunset-audit",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "Document where assistant IDs are stored, looked up, and used for authorization or routing."
+              },
+              "help": {
+                "text": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application."
+              },
+              "id": "assistant-id-field",
+              "name": "Assistant identifier dependency",
+              "properties": {
+                "severity": "medium",
+                "workstream": "assistant_definition"
+              },
+              "shortDescription": {
+                "text": "Assistant identifier dependency"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling."
+              },
+              "help": {
+                "text": "Do not expose production IDs; migrate only the state required by the target design."
+              },
+              "id": "assistant-object-id",
+              "name": "Stored Assistants object identifier",
+              "properties": {
+                "severity": "low",
+                "workstream": "conversation_state"
+              },
+              "shortDescription": {
+                "text": "Stored Assistants object identifier"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Remove the beta header only after deprecated endpoint calls are gone."
+              },
+              "help": {
+                "text": "Responses requests do not use the Assistants beta header."
+              },
+              "id": "assistants-beta-header",
+              "name": "Assistants v2 beta header",
+              "properties": {
+                "severity": "high",
+                "workstream": "legacy_transport"
+              },
+              "shortDescription": {
+                "text": "Assistants v2 beta header"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory upload, ownership, deletion, retention, and downstream vector-store use."
+              },
+              "help": {
+                "text": "Revalidate the supported file purpose and lifecycle for the target Responses/tools workflow."
+              },
+              "id": "assistants-file-purpose",
+              "name": "File uploaded for Assistants",
+              "properties": {
+                "severity": "high",
+                "workstream": "files"
+              },
+              "shortDescription": {
+                "text": "File uploaded for Assistants"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Capture files, generated artifacts, execution assumptions, and retention requirements."
+              },
+              "help": {
+                "text": "Recreate and test the Code Interpreter tool contract in Responses; verify data-control compatibility."
+              },
+              "id": "code-interpreter-tool",
+              "name": "Code Interpreter tool configuration",
+              "properties": {
+                "severity": "medium",
+                "workstream": "tooling"
+              },
+              "shortDescription": {
+                "text": "Code Interpreter tool configuration"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Capture vector-store bindings, citations, ranking expectations, and metadata filtering."
+              },
+              "help": {
+                "text": "Configure File Search for Responses and regression-test retrieval quality and citations."
+              },
+              "id": "file-search-tool",
+              "name": "File Search tool configuration",
+              "properties": {
+                "severity": "medium",
+                "workstream": "files"
+              },
+              "shortDescription": {
+                "text": "File Search tool configuration"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Replace direct calls before the deprecated endpoint shuts down."
+              },
+              "help": {
+                "text": "Use the supported /v1/responses endpoint and current tools APIs."
+              },
+              "id": "http-assistants-endpoint",
+              "name": "Assistants REST endpoint",
+              "properties": {
+                "severity": "critical",
+                "workstream": "legacy_transport"
+              },
+              "shortDescription": {
+                "text": "Assistants REST endpoint"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Map the complete thread/message/run lifecycle before replacing transport calls."
+              },
+              "help": {
+                "text": "Use Responses plus an explicit state strategy; use Conversations only after data-retention review."
+              },
+              "id": "http-threads-endpoint",
+              "name": "Threads, Messages, or Runs REST endpoint",
+              "properties": {
+                "severity": "critical",
+                "workstream": "legacy_transport"
+              },
+              "shortDescription": {
+                "text": "Threads, Messages, or Runs REST endpoint"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory assistant instructions, model, tools, metadata, and persisted IDs."
+              },
+              "help": {
+                "text": "Move reusable configuration to versioned prompts or application configuration and call Responses."
+              },
+              "id": "python-beta-assistants",
+              "name": "Assistants SDK client",
+              "properties": {
+                "severity": "critical",
+                "workstream": "assistant_definition"
+              },
+              "shortDescription": {
+                "text": "Assistants SDK client"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory thread, message, run, polling, cancellation, and replay behavior."
+              },
+              "help": {
+                "text": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review."
+              },
+              "id": "python-beta-threads",
+              "name": "Threads SDK client",
+              "properties": {
+                "severity": "critical",
+                "workstream": "conversation_state"
+              },
+              "shortDescription": {
+                "text": "Threads SDK client"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory timeouts, retries, cancellation, and terminal-state handling."
+              },
+              "help": {
+                "text": "Replace run polling with the target Responses request/background/streaming control flow."
+              },
+              "id": "run-polling-helper",
+              "name": "Run polling helper",
+              "properties": {
+                "severity": "medium",
+                "workstream": "conversation_state"
+              },
+              "shortDescription": {
+                "text": "Run polling helper"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory every event, terminal state, tool-output handoff, and UI assumption."
+              },
+              "help": {
+                "text": "Map handlers to current Responses streaming events and add deterministic event-sequence tests."
+              },
+              "id": "run-streaming-event",
+              "name": "Assistants run streaming lifecycle",
+              "properties": {
+                "severity": "medium",
+                "workstream": "streaming"
+              },
+              "shortDescription": {
+                "text": "Assistants run streaming lifecycle"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Review persistence, replay, idempotency, cancellation, and support tooling assumptions."
+              },
+              "help": {
+                "text": "Define the target response/conversation identifiers and application-side idempotency contract."
+              },
+              "id": "thread-run-id-field",
+              "name": "Thread or run identifier dependency",
+              "properties": {
+                "severity": "medium",
+                "workstream": "conversation_state"
+              },
+              "shortDescription": {
+                "text": "Thread or run identifier dependency"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Inventory vector stores, attached files, chunking, metadata filters, and deletion behavior."
+              },
+              "help": {
+                "text": "Map existing stores to current File Search configuration and verify data-control requirements."
+              },
+              "id": "vector-store-dependency",
+              "name": "Vector store dependency",
+              "properties": {
+                "severity": "medium",
+                "workstream": "files"
+              },
+              "shortDescription": {
+                "text": "Vector store dependency"
+              }
+            }
+          ],
+          "version": "0.2.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
