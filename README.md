@@ -32,4 +32,4 @@ No production API keys. No account, organization, billing, model-access, or data
 
 This repository is an independent service description and is not affiliated with or endorsed by OpenAI.
 
-See [OFFER.md](OFFER.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [PRIVACY_SECURITY.md](PRIVACY_SECURITY.md), [SAMPLE_REPORT.md](SAMPLE_REPORT.md), and [SOURCES.md](SOURCES.md).
+See [PROPOSAL.md](PROPOSAL.md), [OFFER.md](OFFER.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [PRIVACY_SECURITY.md](PRIVACY_SECURITY.md), [SAMPLE_REPORT.md](SAMPLE_REPORT.md), and [SOURCES.md](SOURCES.md).
