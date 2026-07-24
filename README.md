@@ -32,4 +32,20 @@ No production API keys. No account, organization, billing, model-access, or data
 
 This repository is an independent service description and is not affiliated with or endorsed by OpenAI.
 
+## Credential-free inventory CLI
+
+The repository includes `assistants-sunset-audit`, a deterministic local scanner that inventories common Assistants, Threads, Messages, and Runs usage without API credentials or network calls.
+
+```bash
+python -m pip install .
+assistants-sunset-audit ./sanitized-source \
+  --json migration-inventory.json \
+  --markdown migration-inventory.md \
+  --fail-on critical
+```
+
+Reports contain relative paths, line/column locations, rule metadata, and a source fingerprint—not source snippets. The scanner does not execute the reviewed project, follow symlinks, or inspect common dependency/build directories. See [SCANNER_RULES.md](SCANNER_RULES.md), [SECURITY.md](SECURITY.md), and [examples/sample-report.json](examples/sample-report.json).
+
+This scanner is evidence for the bounded readiness service; it is not a complete migration, a guarantee that every dynamic call site is detected, or a replacement for tests and human review.
+
 See [PROPOSAL.md](PROPOSAL.md), [OFFER.md](OFFER.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [PRIVACY_SECURITY.md](PRIVACY_SECURITY.md), [SAMPLE_REPORT.md](SAMPLE_REPORT.md), and [SOURCES.md](SOURCES.md).

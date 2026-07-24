@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assistants-sunset-audit"
+version = "0.1.0"
+description = "Credential-free static inventory for deprecated OpenAI Assistants API usage"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Tarun Pandit"}]
+dependencies = []
+
+[project.scripts]
+assistants-sunset-audit = "assistants_sunset_audit.cli:main"
+
+[project.optional-dependencies]
+dev = ["build>=1.2.2", "mypy>=1.17", "pytest>=8.4", "pyright>=1.1.403", "ruff>=0.12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assistants_sunset_audit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/SCANNER_RULES.md", "/SECURITY.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests/test_scanner.py"]
+exclude = ["tests/fixtures/"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+include = ["src", "tests/test_scanner.py"]
+exclude = ["tests/fixtures"]
