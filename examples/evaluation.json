@@ -1,0 +1,17 @@
+{
+  "actual_count": 23,
+  "expected_count": 23,
+  "f1": 1.0,
+  "false_negative_count": 0,
+  "false_positive_count": 0,
+  "missing": [],
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0,
+  "scan_complete": true,
+  "scanner_version": "0.2.0",
+  "schema_version": 1,
+  "source_fingerprint": "69d4a72ed502c9e0daee0c67b1be4763abb92f01a0c278b7527102df49bba84b",
+  "true_positive_count": 23,
+  "unexpected": []
+}

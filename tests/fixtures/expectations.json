@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "expected": {
+    "legacy/direct_http.js": [
+      "assistant-object-id",
+      "assistants-beta-header",
+      "http-assistants-endpoint",
+      "http-threads-endpoint"
+    ],
+    "legacy/node_app.ts": [
+      "assistant-object-id",
+      "assistants-beta-header",
+      "http-threads-endpoint"
+    ],
+    "legacy/python_app.py": [
+      "assistant-id-field",
+      "assistant-object-id",
+      "python-beta-assistants",
+      "python-beta-threads",
+      "thread-run-id-field"
+    ],
+    "legacy/tools_and_streaming.py": [
+      "assistant-id-field",
+      "assistant-object-id",
+      "assistants-file-purpose",
+      "code-interpreter-tool",
+      "file-search-tool",
+      "python-beta-assistants",
+      "python-beta-threads",
+      "run-polling-helper",
+      "run-streaming-event",
+      "thread-run-id-field",
+      "vector-store-dependency"
+    ],
+    "modern/responses.py": []
+  }
+}

@@ -1,29 +1,424 @@
 {
-  "files_scanned": 2,
+  "files_discovered": 6,
+  "files_scanned": 6,
   "files_skipped": 0,
-  "finding_count": 2,
+  "finding_count": 32,
   "findings": [
     {
-      "column": 1,
-      "line": 18,
-      "migration_note": "Replace thread/run orchestration with Responses and explicit conversation state.",
-      "path": "src/agent.py",
+      "column": 28,
+      "line": 1,
+      "migration_note": "Replace direct calls before the deprecated endpoint shuts down.",
+      "path": "legacy/direct_http.js",
+      "replacement": "Use the supported /v1/responses endpoint and current tools APIs.",
+      "rule_id": "http-assistants-endpoint",
+      "severity": "critical",
+      "title": "Assistants REST endpoint",
+      "workstream": "legacy_transport"
+    },
+    {
+      "column": 43,
+      "line": 1,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/direct_http.js",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 25,
+      "line": 2,
+      "migration_note": "Map the complete thread/message/run lifecycle before replacing transport calls.",
+      "path": "legacy/direct_http.js",
+      "replacement": "Use Responses plus an explicit state strategy; use Conversations only after data-retention review.",
+      "rule_id": "http-threads-endpoint",
+      "severity": "critical",
+      "title": "Threads, Messages, or Runs REST endpoint",
+      "workstream": "legacy_transport"
+    },
+    {
+      "column": 37,
+      "line": 2,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/direct_http.js",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 19,
+      "line": 3,
+      "migration_note": "Remove the beta header only after deprecated endpoint calls are gone.",
+      "path": "legacy/direct_http.js",
+      "replacement": "Responses requests do not use the Assistants beta header.",
+      "rule_id": "assistants-beta-header",
+      "severity": "high",
+      "title": "Assistants v2 beta header",
+      "workstream": "legacy_transport"
+    },
+    {
+      "column": 19,
+      "line": 1,
+      "migration_note": "Remove the beta header only after deprecated endpoint calls are gone.",
+      "path": "legacy/node_app.ts",
+      "replacement": "Responses requests do not use the Assistants beta header.",
+      "rule_id": "assistants-beta-header",
+      "severity": "high",
+      "title": "Assistants v2 beta header",
+      "workstream": "legacy_transport"
+    },
+    {
+      "column": 19,
+      "line": 2,
+      "migration_note": "Map the complete thread/message/run lifecycle before replacing transport calls.",
+      "path": "legacy/node_app.ts",
+      "replacement": "Use Responses plus an explicit state strategy; use Conversations only after data-retention review.",
+      "rule_id": "http-threads-endpoint",
+      "severity": "critical",
+      "title": "Threads, Messages, or Runs REST endpoint",
+      "workstream": "legacy_transport"
+    },
+    {
+      "column": 31,
+      "line": 2,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/node_app.ts",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 13,
+      "line": 4,
+      "migration_note": "Inventory assistant instructions, model, tools, metadata, and persisted IDs.",
+      "path": "legacy/python_app.py",
+      "replacement": "Move reusable configuration to versioned prompts or application configuration and call Responses.",
+      "rule_id": "python-beta-assistants",
+      "severity": "critical",
+      "title": "Assistants SDK client",
+      "workstream": "assistant_definition"
+    },
+    {
+      "column": 46,
+      "line": 4,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/python_app.py",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 10,
+      "line": 5,
+      "migration_note": "Inventory thread, message, run, polling, cancellation, and replay behavior.",
+      "path": "legacy/python_app.py",
+      "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
       "rule_id": "python-beta-threads",
       "severity": "critical",
-      "title": "Python Threads client"
+      "title": "Threads SDK client",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 7,
+      "line": 6,
+      "migration_note": "Inventory thread, message, run, polling, cancellation, and replay behavior.",
+      "path": "legacy/python_app.py",
+      "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+      "rule_id": "python-beta-threads",
+      "severity": "critical",
+      "title": "Threads SDK client",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 39,
+      "line": 6,
+      "migration_note": "Review persistence, replay, idempotency, cancellation, and support tooling assumptions.",
+      "path": "legacy/python_app.py",
+      "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+      "rule_id": "thread-run-id-field",
+      "severity": "medium",
+      "title": "Thread or run identifier dependency",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 60,
+      "line": 6,
+      "migration_note": "Document where assistant IDs are stored, looked up, and used for authorization or routing.",
+      "path": "legacy/python_app.py",
+      "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+      "rule_id": "assistant-id-field",
+      "severity": "medium",
+      "title": "Assistant identifier dependency",
+      "workstream": "assistant_definition"
+    },
+    {
+      "column": 49,
+      "line": 4,
+      "migration_note": "Inventory upload, ownership, deletion, retention, and downstream vector-store use.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Revalidate the supported file purpose and lifecycle for the target Responses/tools workflow.",
+      "rule_id": "assistants-file-purpose",
+      "severity": "high",
+      "title": "File uploaded for Assistants",
+      "workstream": "files"
+    },
+    {
+      "column": 13,
+      "line": 5,
+      "migration_note": "Inventory assistant instructions, model, tools, metadata, and persisted IDs.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Move reusable configuration to versioned prompts or application configuration and call Responses.",
+      "rule_id": "python-beta-assistants",
+      "severity": "critical",
+      "title": "Assistants SDK client",
+      "workstream": "assistant_definition"
+    },
+    {
+      "column": 6,
+      "line": 6,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
     },
     {
       "column": 22,
-      "line": 9,
-      "migration_note": "Remove the Assistants beta header after deprecated endpoint calls are gone.",
-      "path": "src/client.ts",
-      "rule_id": "assistants-beta-header",
-      "severity": "high",
-      "title": "Assistants v2 beta header"
+      "line": 7,
+      "migration_note": "Capture files, generated artifacts, execution assumptions, and retention requirements.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Recreate and test the Code Interpreter tool contract in Responses; verify data-control compatibility.",
+      "rule_id": "code-interpreter-tool",
+      "severity": "medium",
+      "title": "Code Interpreter tool configuration",
+      "workstream": "tooling"
+    },
+    {
+      "column": 52,
+      "line": 7,
+      "migration_note": "Capture vector-store bindings, citations, ranking expectations, and metadata filtering.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Configure File Search for Responses and regression-test retrieval quality and citations.",
+      "rule_id": "file-search-tool",
+      "severity": "medium",
+      "title": "File Search tool configuration",
+      "workstream": "files"
+    },
+    {
+      "column": 22,
+      "line": 8,
+      "migration_note": "Capture vector-store bindings, citations, ranking expectations, and metadata filtering.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Configure File Search for Responses and regression-test retrieval quality and citations.",
+      "rule_id": "file-search-tool",
+      "severity": "medium",
+      "title": "File Search tool configuration",
+      "workstream": "files"
+    },
+    {
+      "column": 38,
+      "line": 8,
+      "migration_note": "Inventory vector stores, attached files, chunking, metadata filters, and deletion behavior.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Map existing stores to current File Search configuration and verify data-control requirements.",
+      "rule_id": "vector-store-dependency",
+      "severity": "medium",
+      "title": "Vector store dependency",
+      "workstream": "files"
+    },
+    {
+      "column": 59,
+      "line": 8,
+      "migration_note": "Inventory vector stores, attached files, chunking, metadata filters, and deletion behavior.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Map existing stores to current File Search configuration and verify data-control requirements.",
+      "rule_id": "vector-store-dependency",
+      "severity": "medium",
+      "title": "Vector store dependency",
+      "workstream": "files"
+    },
+    {
+      "column": 7,
+      "line": 10,
+      "migration_note": "Inventory thread, message, run, polling, cancellation, and replay behavior.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+      "rule_id": "python-beta-threads",
+      "severity": "critical",
+      "title": "Threads SDK client",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 29,
+      "line": 10,
+      "migration_note": "Inventory timeouts, retries, cancellation, and terminal-state handling.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Replace run polling with the target Responses request/background/streaming control flow.",
+      "rule_id": "run-polling-helper",
+      "severity": "medium",
+      "title": "Run polling helper",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 5,
+      "line": 11,
+      "migration_note": "Review persistence, replay, idempotency, cancellation, and support tooling assumptions.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+      "rule_id": "thread-run-id-field",
+      "severity": "medium",
+      "title": "Thread or run identifier dependency",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 16,
+      "line": 11,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 5,
+      "line": 12,
+      "migration_note": "Document where assistant IDs are stored, looked up, and used for authorization or routing.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+      "rule_id": "assistant-id-field",
+      "severity": "medium",
+      "title": "Assistant identifier dependency",
+      "workstream": "assistant_definition"
+    },
+    {
+      "column": 6,
+      "line": 14,
+      "migration_note": "Inventory thread, message, run, polling, cancellation, and replay behavior.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Use Responses with explicit input history, previous_response_id, or Conversations after a retention review.",
+      "rule_id": "python-beta-threads",
+      "severity": "critical",
+      "title": "Threads SDK client",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 23,
+      "line": 14,
+      "migration_note": "Inventory every event, terminal state, tool-output handoff, and UI assumption.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Map handlers to current Responses streaming events and add deterministic event-sequence tests.",
+      "rule_id": "run-streaming-event",
+      "severity": "medium",
+      "title": "Assistants run streaming lifecycle",
+      "workstream": "streaming"
+    },
+    {
+      "column": 35,
+      "line": 14,
+      "migration_note": "Review persistence, replay, idempotency, cancellation, and support tooling assumptions.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Define the target response/conversation identifiers and application-side idempotency contract.",
+      "rule_id": "thread-run-id-field",
+      "severity": "medium",
+      "title": "Thread or run identifier dependency",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 46,
+      "line": 14,
+      "migration_note": "Treat stored legacy object IDs as private inventory and plan retention/deletion handling.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Do not expose production IDs; migrate only the state required by the target design.",
+      "rule_id": "assistant-object-id",
+      "severity": "low",
+      "title": "Stored Assistants object identifier",
+      "workstream": "conversation_state"
+    },
+    {
+      "column": 64,
+      "line": 14,
+      "migration_note": "Document where assistant IDs are stored, looked up, and used for authorization or routing.",
+      "path": "legacy/tools_and_streaming.py",
+      "replacement": "Replace assistant-ID lookup with versioned prompt/configuration identifiers owned by the application.",
+      "rule_id": "assistant-id-field",
+      "severity": "medium",
+      "title": "Assistant identifier dependency",
+      "workstream": "assistant_definition"
     }
   ],
-  "root_name": "sanitized-source",
-  "scanner_version": "0.1.0",
-  "schema_version": 1,
-  "source_fingerprint": "example-only-not-a-real-source-hash"
+  "max_files": 10000,
+  "root_name": "fixtures",
+  "scan_complete": true,
+  "scanner_version": "0.2.0",
+  "schema_version": 2,
+  "source_fingerprint": "69d4a72ed502c9e0daee0c67b1be4763abb92f01a0c278b7527102df49bba84b",
+  "workstreams": [
+    {
+      "finding_count": 5,
+      "highest_severity": "critical",
+      "rule_ids": [
+        "assistants-beta-header",
+        "http-assistants-endpoint",
+        "http-threads-endpoint"
+      ],
+      "workstream": "legacy_transport"
+    },
+    {
+      "finding_count": 5,
+      "highest_severity": "critical",
+      "rule_ids": [
+        "assistant-id-field",
+        "python-beta-assistants"
+      ],
+      "workstream": "assistant_definition"
+    },
+    {
+      "finding_count": 15,
+      "highest_severity": "critical",
+      "rule_ids": [
+        "assistant-object-id",
+        "python-beta-threads",
+        "run-polling-helper",
+        "thread-run-id-field"
+      ],
+      "workstream": "conversation_state"
+    },
+    {
+      "finding_count": 1,
+      "highest_severity": "medium",
+      "rule_ids": [
+        "code-interpreter-tool"
+      ],
+      "workstream": "tooling"
+    },
+    {
+      "finding_count": 5,
+      "highest_severity": "high",
+      "rule_ids": [
+        "assistants-file-purpose",
+        "file-search-tool",
+        "vector-store-dependency"
+      ],
+      "workstream": "files"
+    },
+    {
+      "finding_count": 1,
+      "highest_severity": "medium",
+      "rule_ids": [
+        "run-streaming-event"
+      ],
+      "workstream": "streaming"
+    }
+  ]
 }
