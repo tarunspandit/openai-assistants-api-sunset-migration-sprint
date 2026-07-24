@@ -1,0 +1,29 @@
+{
+  "files_scanned": 2,
+  "files_skipped": 0,
+  "finding_count": 2,
+  "findings": [
+    {
+      "column": 1,
+      "line": 18,
+      "migration_note": "Replace thread/run orchestration with Responses and explicit conversation state.",
+      "path": "src/agent.py",
+      "rule_id": "python-beta-threads",
+      "severity": "critical",
+      "title": "Python Threads client"
+    },
+    {
+      "column": 22,
+      "line": 9,
+      "migration_note": "Remove the Assistants beta header after deprecated endpoint calls are gone.",
+      "path": "src/client.ts",
+      "rule_id": "assistants-beta-header",
+      "severity": "high",
+      "title": "Assistants v2 beta header"
+    }
+  ],
+  "root_name": "sanitized-source",
+  "scanner_version": "0.1.0",
+  "schema_version": 1,
+  "source_fingerprint": "example-only-not-a-real-source-hash"
+}
